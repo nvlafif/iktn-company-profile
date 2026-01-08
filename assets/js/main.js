@@ -135,10 +135,9 @@
    */
   function initSwiper() {
     document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
+      var configEl = swiperElement.querySelector(".swiper-config");
+      if (!configEl) return; // skip jika tidak ada config
+      let config = JSON.parse(configEl.innerHTML.trim());
       if (swiperElement.classList.contains("swiper-tab")) {
         initSwiperWithCustomPagination(swiperElement, config);
       } else {
