@@ -322,6 +322,60 @@
 
     </section><!-- /Recent Posts Section -->
 
+    <!-- Berita Terbaru Section -->
+    <section id="berita-terbaru" class="berita-terbaru section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Berita Terbaru</h2>
+      </div>
+      <div class="container">
+        <div id="berita-list" class="row gy-4"></div>
+      </div>
+      <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        fetch('/IKTN-Project/backend/public_html/berita.php', {
+          headers: { 'Accept': 'application/json' }
+        })
+        .then(response => response.json())
+        .then(data => {
+          let berita = Array.isArray(data) ? data : (data.data || []);
+          // Sort by date (field: date), ambil 3 terbaru
+          berita = berita.sort((a, b) => new Date(b.date || b.created_at) - new Date(a.date || a.created_at)).slice(0, 3);
+          const list = document.getElementById('berita-list');
+          if (!berita.length) {
+            list.innerHTML = '<div class="col-12 text-center text-muted">Belum ada berita.</div>';
+            return;
+          }
+          berita.forEach((item, idx) => {
+            // Ambil gambar dari field 'image' (backend PHP: $row['foto'] as 'image')
+            let img = item.image;
+            if (img && !img.startsWith('http') && !img.startsWith('/')) img = `/IKTN-Project/backend/public_html/uploads/berita/${img}`;
+            if (!img || img === '/IKTN-Project/backend/public_html/uploads/berita/' || img.endsWith('/uploads/berita/')) img = 'assets/img/blog/blog-1.jpg';
+            const tgl = item.date || item.created_at ? new Date(item.date || item.created_at).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+            list.innerHTML += `
+              <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${100 + idx * 100}">
+                <article class="blog-article h-100">
+                  <div class="post-img">
+                    <img src="${img}" alt="${item.title || ''}" class="img-fluid" style="aspect-ratio:16/9;object-fit:cover;">
+                  </div>
+                  <h2 class="title" style="font-size:1.2rem;margin:0.7em 0 0.3em 0;">
+                    <a href="blog-details.html?id=${item.id}">${item.title || '-'}</a>
+                  </h2>
+                  <div class="post-date" style="color:#888;font-size:0.98rem;margin-bottom:8px;">
+                    ${tgl}
+                  </div>
+                  <div class="post-desc" style="font-size:0.97rem;min-height:2.5em;">${item.description ? item.description.substring(0, 100) + (item.description.length > 100 ? '...' : '') : ''}</div>
+                  <div class="mt-3">
+                    <a href="blog-details.html?id=${item.id}" class="btn btn-sm btn-outline-primary">Baca</a>
+                  </div>
+                </article>
+              </div>
+            `;
+          });
+        });
+      });
+      </script>
+    </section><!-- /Berita Terbaru Section -->
+
     <!-- Lokasi Section -->
 
     <section id="lokasi" class="lokasi section">

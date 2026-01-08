@@ -8,9 +8,9 @@
 }
 /* Custom: Smaller, elegant site name */
 .sitename {
-  font-size: 1.4rem;
+  font-size: 2rem;
   font-weight: bold;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
   color: var(--heading-color);
   font-family: var(--heading-font);
 }
