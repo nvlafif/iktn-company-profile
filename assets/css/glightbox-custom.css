@@ -1,0 +1,11 @@
+/* Custom style for glightbox popup content alignment */
+.gslide-description.description-bottom, .gslide-description.description-top, .gslide-description {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.gslide-title, .gslide-desc {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}

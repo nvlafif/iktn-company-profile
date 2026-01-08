@@ -1,3 +1,11 @@
+/* Tambahan jarak bawah untuk gallery grid agar tidak berdempetan dengan footer */
+#gallery-grid {
+  margin-bottom: 64px !important;
+}
+
+.portfolio.section {
+  padding-bottom: 80px !important;
+}
 /* Custom: Smaller, elegant site name */
 .sitename {
   font-size: 1.4rem;

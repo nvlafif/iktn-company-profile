@@ -60,11 +60,11 @@
     <!-- Page Title -->
     <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/portfolio-page-title-bg.jpg);">
       <div class="container">
-        <h1>Portfolio</h1>
+        <h1>Galeri</h1>
         <nav class="breadcrumbs">
           <ol>
             <li><a href="index.html">Beranda</a></li>
-            <li class="current">Galery</li>
+            <li class="current">Galeri</li>
           </ol>
         </nav>
       </div>
@@ -74,144 +74,237 @@
     <section id="portfolio" class="portfolio section">
 
       <div class="container">
+      
 
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
 
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-app">App</li>
-            <li data-filter=".filter-product">Product</li>
-            <li data-filter=".filter-branding">Branding</li>
-            <li data-filter=".filter-books">Books</li>
+          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 48px; margin-top: 0; display: flex; justify-content: center; gap: 18px; z-index:2; position:relative;">
+            <li data-filter="*" class="filter-active" style="cursor:pointer; font-weight:600;">Semua</li>
+            <li data-filter=".filter-kantor" style="cursor:pointer; font-weight:600;">Kantor</li>
+            <li data-filter=".filter-lapangan" style="cursor:pointer; font-weight:600;">Lapangan</li>
           </ul><!-- End Portfolio Filters -->
 
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/portfolio/app-1.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/app-1.jpg" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+         <div class="row gy-4 isotope-container justify-content-center" data-aos="fade-up" data-aos-delay="200" style="min-height:400px; margin-top:-60px; margin-bottom:48px;">
+            <div class="d-flex flex-column align-items-center w-100" style="padding-bottom:32px;">
+              <div style="width:100%; display:flex; justify-content:center; align-items:center; position:relative;">
+                <button id="gallery-prev" class="btn btn-light btn-sm" style="position:absolute; left:-40px; top:40%; z-index:2; display:none;"><i class="bi bi-chevron-left"></i></button>
+                <div id="gallery-grid" class="gallery-custom-grid" style="margin-top:32px;"></div>
+                <button id="gallery-next" class="btn btn-light btn-sm" style="position:absolute; right:-40px; top:40%; z-index:2; display:none;"><i class="bi bi-chevron-right"></i></button>
               </div>
-            </div><!-- End Portfolio Item -->
+              <div id="gallery-pagination" class="d-flex justify-content-center" style="margin-bottom: 32px;"></div>
+            </div>
+          </div>
+          <script>
+            document.addEventListener('DOMContentLoaded', function () {
+              let galleryData = [];
+              let filteredData = [];
+              let currentPage = 0;
+              const itemsPerPage = 6;
+              const container = document.getElementById('gallery-grid');
+              const filterButtons = document.querySelectorAll('.portfolio-filters li');
+              const prevBtn = document.getElementById('gallery-prev');
+              const nextBtn = document.getElementById('gallery-next');
+              const pagination = document.getElementById('gallery-pagination');
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <img src="assets/img/portfolio/product-1.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Product 1</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/product-1.jpg" title="Product 1" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
+              function renderGalleryPage(page = 0) {
+                if (!container) return;
+                container.innerHTML = '';
+                if (!filteredData.length) {
+                  container.innerHTML = `<div class="alert alert-warning" style="width:100%;text-align:center;">Tidak ada data galeri.</div>`;
+                  prevBtn.style.display = 'none';
+                  nextBtn.style.display = 'none';
+                  if (pagination) pagination.innerHTML = '';
+                  return;
+                }
+                const start = page * itemsPerPage;
+                const end = start + itemsPerPage;
+                const pageItems = filteredData.slice(start, end);
+                // Layout grid responsif: 3 kolom (desktop), 2 (tablet), 1 (hp)
+                let html = '';
+                for (let i = 0; i < pageItems.length; i++) {
+                  let item = pageItems[i];
+                  let filterClass = 'filter-kantor';
+                  if (item.lokasi && typeof item.lokasi === 'string' && item.lokasi.toLowerCase() === 'lapangan') {
+                    filterClass = 'filter-lapangan';
+                  }
+                  let imgPath = item.image_path;
+                  if (!imgPath.includes('uploads/galeri/')) {
+                    imgPath = `uploads/galeri/${imgPath}`;
+                  }
+                  let imgUrl = `/IKTN-Project/backend/public_html/${imgPath}`;
+                  html += `
+                    <div class="portfolio-item isotope-item ${filterClass}" data-aos="fade-up">
+                      <div style="background: #fff; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: column; align-items: center; height:100%; padding-bottom: 12px;">
+                        <a href="${imgUrl}" class="glightbox" data-gallery="portfolio-gallery" data-title="${item.title}" data-description="${item.description}">
+                          <img src="${imgUrl}" alt="${item.title}">
+                        </a>
+                        <div class="portfolio-info" style="padding: 12px 8px 0 8px; text-align: center;">
+                          <h4 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 6px;">${item.title}</h4>
+                          <p style="font-size: 0.97rem; color: #444; margin-bottom: 8px; min-height:38px;">${item.description}</p>
+                          <span style="font-size:0.93rem;color:#888;">Lokasi: ${item.lokasi ? item.lokasi : '-'}</span>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }
+                container.innerHTML = html;
+                if (window.GLightbox) {
+                  GLightbox({
+                    selector: '.glightbox',
+                    touchNavigation: true,
+                    loop: true,
+                    zoomable: true
+                  });
+                }
+                // Navigasi samping (desktop/tablet)
+                prevBtn.style.display = (page > 0) ? 'block' : 'none';
+                nextBtn.style.display = (end < filteredData.length) ? 'block' : 'none';
+                // Navigasi bawah (mobile)
+                if (pagination) {
+                  let totalPages = Math.ceil(filteredData.length / itemsPerPage);
+                  if (totalPages > 1) {
+                    let isMobile = window.innerWidth <= 575.98;
+                    if (isMobile) {
+                      pagination.innerHTML = `
+                        <button id="gallery-mobile-prev" class="btn btn-primary btn-sm mx-2" ${page === 0 ? 'disabled' : ''}>Sebelumnya</button>
+                        <span style="font-weight:600;">${page + 1} / ${totalPages}</span>
+                        <button id="gallery-mobile-next" class="btn btn-primary btn-sm mx-2" ${(end >= filteredData.length) ? 'disabled' : ''}>Selanjutnya</button>
+                      `;
+                      document.getElementById('gallery-mobile-prev').onclick = function() {
+                        if (currentPage > 0) {
+                          currentPage--;
+                          renderGalleryPage(currentPage);
+                        }
+                      };
+                      document.getElementById('gallery-mobile-next').onclick = function() {
+                        if ((currentPage + 1) * itemsPerPage < filteredData.length) {
+                          currentPage++;
+                          renderGalleryPage(currentPage);
+                        }
+                      };
+                    } else {
+                      pagination.innerHTML = '';
+                    }
+                  } else {
+                    pagination.innerHTML = '';
+                  }
+                }
+              }
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/portfolio/branding-1.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Branding 1</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/branding-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
+              function filterGallery(filter = '*') {
+                if (filter === '*') {
+                  filteredData = galleryData.slice();
+                } else {
+                  filteredData = galleryData.filter(item => {
+                    let filterClass = 'filter-kantor';
+                    if (item.lokasi && typeof item.lokasi === 'string' && item.lokasi.toLowerCase() === 'lapangan') {
+                      filterClass = 'filter-lapangan';
+                    }
+                    return ('.' + filterClass) === filter;
+                  });
+                }
+                currentPage = 0;
+                renderGalleryPage(currentPage);
+              }
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-              <img src="assets/img/portfolio/books-1.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Books 1</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/books-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
+              // Ambil data galeri dari backend
+              fetch('/IKTN-Project/backend/public_html/galeri.php', {
+                headers: { 'Accept': 'application/json' }
+              })
+                .then(response => {
+                  if (!response.ok) {
+                    throw new Error('Gagal mengambil data galeri. Status: ' + response.status);
+                  }
+                  return response.json();
+                })
+                .then(data => {
+                  galleryData = Array.isArray(data) ? data : (data.data || []);
+                  filterGallery('*');
+                })
+                .catch(error => {
+                  if (container) {
+                    container.innerHTML = `<div class="alert alert-danger" style="width:100%;text-align:center;">${error.message}<br>Pastikan backend berjalan dan endpoint galeri.php dapat diakses publik.</div>`;
+                  }
+                });
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/portfolio/app-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>App 2</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/app-2.jpg" title="App 2" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
+              // Event filter
+              filterButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                  filterButtons.forEach(b => b.classList.remove('filter-active'));
+                  btn.classList.add('filter-active');
+                  const filter = btn.getAttribute('data-filter');
+                  filterGallery(filter);
+                });
+              });
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <img src="assets/img/portfolio/product-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Product 2</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/product-2.jpg" title="Product 2" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/portfolio/branding-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Branding 2</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/branding-2.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-              <img src="assets/img/portfolio/books-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Books 2</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/books-2.jpg" title="Branding 2" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/portfolio/app-3.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>App 3</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/app-3.jpg" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <img src="assets/img/portfolio/product-3.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Product 3</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/product-3.jpg" title="Product 3" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/portfolio/branding-3.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Branding 3</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/branding-3.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-              <img src="assets/img/portfolio/books-3.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Books 3</h4>
-                <p>Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="assets/img/portfolio/books-3.jpg" title="Branding 3" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-          </div><!-- End Portfolio Container -->
-
-        </div>
-
-      </div>
+              // Navigasi samping
+              prevBtn.addEventListener('click', function() {
+                if (currentPage > 0) {
+                  currentPage--;
+                  renderGalleryPage(currentPage);
+                }
+              });
+              nextBtn.addEventListener('click', function() {
+                if ((currentPage + 1) * itemsPerPage < filteredData.length) {
+                  currentPage++;
+                  renderGalleryPage(currentPage);
+                }
+              });
+            });
+          </script>
+          <style>
+            /* Jarak bawah galeri ke konten footer */
+            .gallery-custom-grid {
+              margin-bottom: 36px !important;
+              margin-top: 16px !important;
+              min-width: 0;
+              max-width: 1200px;
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              column-gap: 0.5rem;
+              row-gap: 0.2rem;
+              justify-content: center;
+            }
+            @media (max-width: 991.98px) {
+              .gallery-custom-grid {
+                grid-template-columns: repeat(2, 1fr);
+              }
+            }
+            @media (max-width: 575.98px) {
+              .gallery-custom-grid {
+                grid-template-columns: repeat(2, 1fr);
+                column-gap: 0.3rem;
+                row-gap: 0.15rem;
+                max-width: 400px;
+              }
+            }
+            @media (max-width: 420px) {
+              .gallery-custom-grid {
+                grid-template-columns: 1fr 1fr;
+                max-width: 100vw;
+              }
+            }
+            .gallery-custom-grid .portfolio-item {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              height: 100%;
+            }
+            .gallery-custom-grid img {
+              width: 100%;
+              height: 120px;
+              object-fit: cover;
+              display: block;
+              margin-bottom: 12px;
+              border-radius: 12px;
+            }
+            @media (min-width: 576px) {
+              .gallery-custom-grid img {
+                height: 220px;
+              }
+            }
+          </style>
+          <!-- Hapus duplikasi script main.js, hanya load sekali di bawah -->
 
     </section><!-- /Portfolio Section -->
 
@@ -221,7 +314,7 @@
 
     <div class="footer-top">
       <div class="container">
-        <div class="row gy-4">
+        <div class="row gy-3">
           <div class="col-lg-5 col-md-12 footer-about">
             <a href="index.html" class="logo d-flex align-items-center">
               <span class="sitename">Ikatan Koperasi Tambang Rakyat 50 Kota</span>
@@ -270,7 +363,7 @@
     <div class="container copyright text-center">
       <p>© <span>Copyright 2026 ❤︎</span> <strong class="px-1 sitename">IKTN</strong> <span>All Rights Reserved</span></p>
       <div class="credits">
-        Designed by <a href="https://bootstrapmade.com/">Arif Chan</a>
+        Designed by <a href="/IKTN-Project/backend/public_html/admin/login.php">Chan Dev</a>
       </div>
     </div>
 
