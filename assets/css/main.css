@@ -10,7 +10,7 @@
 .sitename {
   font-size: 2rem;
   font-weight: bold;
-  letter-spacing: 3px;
+  letter-spacing: 0.5px;
   color: var(--heading-color);
   font-family: var(--heading-font);
 }
@@ -43,7 +43,6 @@
 
 /*--------------------------------------------------------------
 # Font & Color Variables
-# Help: https://bootstrapmade.com/color-system/
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
