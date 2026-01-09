@@ -27,7 +27,7 @@ $result = $conn->query("SELECT * FROM galeri ORDER BY created_at DESC");
                     <th class="py-2 px-4">Deskripsi</th>
                     <th class="py-2 px-4">Lokasi</th>
                     <th class="py-2 px-4">Tanggal</th>
-                    <th class="py-2 px-4">Aksi</th>
+                    <th class="py-2 px-4">Sosmed</th>
                 </tr>
             </thead>
             <tbody>
