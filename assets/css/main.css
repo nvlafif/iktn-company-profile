@@ -34,10 +34,10 @@
 }
 /* Besarkan logo di header agar proporsional dengan nama KPR */
 .logo-img-big {
-  height: 1080px;
+  height: 64px;
   width: auto;
-  margin-right: 1080px;
-  max-height: 1080px;
+  margin-right: 16px;
+  max-height: 64px;
 }
 
 
@@ -79,7 +79,7 @@
 }
 
 .dark-background {
-  --background-color: #17283b;
+  --background-color: #22304a;
   --default-color: #ffffff;
   --heading-color: #ffffff;
   --surface-color: #254160;

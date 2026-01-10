@@ -17,7 +17,7 @@ if (isset($_POST['username'], $_POST['password'])) {
             exit;
         }
     }
-    $error = 'Username atau password salah!';
+    $error = 'Salah Broooo!';
 }
 ?>
 <!DOCTYPE html>

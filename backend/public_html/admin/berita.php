@@ -29,7 +29,7 @@ $result = $conn->query("SELECT * FROM berita ORDER BY created_at DESC");
                     <th class="py-2 px-4">Judul</th>
                     <th class="py-2 px-4">Deskripsi</th>
                     <th class="py-2 px-4">Tanggal</th>
-                    <th class="py-2 px-4">Aksi</th>
+                    <th class="py-2 px-4">Sosmed</th>
                 </tr>
             </thead>
             <tbody>

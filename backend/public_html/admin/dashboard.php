@@ -21,7 +21,7 @@ if (!isset($_SESSION['admin_id'])) {
             <a href="berita.php" class="block bg-green-600 text-white p-6 rounded shadow text-center font-bold">Kelola Berita</a>
         </div>
                 <div class="mt-8 flex flex-col md:flex-row gap-4 items-start">
-                    <a href="http://localhost/IKTN-Project/index.html" class="inline-block bg-gray-300 text-gray-800 px-4 py-2 rounded shadow">Kembali</a>
+                    <a href="http://localhost/IKTN-Project/beranda" class="inline-block bg-gray-300 text-gray-800 px-4 py-2 rounded shadow">Kembali</a>
                     <a href="logout.php" class="inline-block text-red-600">Logout</a>
                 </div>
     </div>

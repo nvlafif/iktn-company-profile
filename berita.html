@@ -34,20 +34,20 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
-      <a href="index.html" class="logo d-flex align-items-center">
-      <img src="assets/img/favicon3.png" alt="Logo" class="logo-img-big">
-      <h3 class=".sitename">KOPERASI TAMBANG RAKYAT 50 KOTA</h3>
+      <a href="beranda" class="logo d-flex align-items-center">
+        <img src="assets/img/favicon3.png" alt="Logo" class="logo-img-big">
+        <h3 class="sitename">KOPERASI TAMBANG RAKYAT 50 KOTA</h3>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="index.html">Beranda<br></a></li>
-          <li><a href="about.html">Tentang Kami</a></li>
-          <li><a href="services.html">Layanan</a></li>
-          <li><a href="portfolio.html">Galeri</a></li>
-          <li><a href="team.html">Keanggotaan</a></li>
-          <li><a href="blog.html" class="active">Berita & Informasi</a></li>
-          <li><a href="contact.html">Kontak</a></li>
+          <li><a href="beranda">Beranda<br></a></li>
+          <li><a href="tentang-kami">Tentang Kami</a></li>
+          <li><a href="layanan">Layanan</a></li>
+          <li><a href="galeri">Galeri</a></li>
+          <li><a href="keanggotaan">Keanggotaan</a></li>
+          <li><a href="berita" class="active">Berita & Informasi</a></li>
+          <li><a href="kontak">Kontak</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -63,7 +63,7 @@
         <h1>Berita & Informasi</h1>
         <nav class="breadcrumbs">
           <ol>
-            <li><a href="index.html">Beranda</a></li>
+            <li><a href="beranda.html">Beranda</a></li>
             <li class="current">Berita & Informasi</li>
           </ol>
         </nav>
@@ -109,7 +109,7 @@
                       <img src="${post.image || 'assets/img/blog/blog-1.jpg'}" alt="" class="img-fluid">
                     </div>
                     <h2 class="title">
-                      <a href="blog-details.html?id=${post.id}">${post.title || '-'}</a>
+                      <a href="detail-berita?id=${post.id}">${post.title || '-'}</a>
                     </h2>
                     <div class="post-date" style="color:#888;font-size:0.98rem;margin-bottom:8px;">
                       ${post.date ? post.date : ''}
@@ -149,7 +149,7 @@
                 <div class="post-item">
                   <img src="${post.image || 'assets/img/blog/blog-recent-1.jpg'}" alt="" class="flex-shrink-0">
                   <div>
-                    <h4><a href="blog-details.html?id=${post.id}">${post.title || '-'}</a></h4>
+                    <h4><a href="detail-berita?id=${post.id}">${post.title || '-'}</a></h4>
                     <time datetime="${post.date || ''}">${post.date || '-'}</time>
                   </div>
                 </div>
@@ -157,7 +157,7 @@
             });
           }
           grid.innerHTML = '<div class="text-center w-100"><span>Memuat berita...</span></div>';
-          fetch('/IKTN-Project/backend/public_html/berita.php', {
+          fetch('/IKTN-Project/backend/public_html/berita', {
             headers: { 'Accept': 'application/json' }
           })
             .then(response => {
@@ -188,7 +188,7 @@
       <div class="container">
         <div class="row gy-4">
           <div class="col-lg-5 col-md-12 footer-about">
-            <a href="index.html" class="logo d-flex align-items-center">
+            <a href="beranda" class="logo d-flex align-items-center">
               <span class="sitename">Ikatan Koperasi Tambang Rakyat 50 Kota</span>
             </a>
             <p>Menjadi koperasi tambang rakyat yang legal, profesional, dan berkelanjutan sebagai pilar ekonomi rakyat di Kabupaten Lima Puluh Kota.</p>
@@ -203,23 +203,23 @@
           <div class="col-lg-2 col-6 footer-links">
             <h4>Tautan Utama</h4>
             <ul>
-              <li><a href="index.html">Beranda</a></li>
-              <li><a href="about.html">Tentang Kami</a></li>
-              <li><a href="services.html">Layanan</a></li>
-              <li><a href="portfolio.html">Legalitas & Regulasi</a></li>
-              <li><a href="team.html">Keanggotaan</a></li>
-              <li><a href="contact.html">Kontak</a></li>
+              <li><a href="beranda">Beranda</a></li>
+              <li><a href="tentang-kami">Tentang Kami</a></li>
+              <li><a href="layanan">Layanan</a></li>
+              <li><a href="galeri">Legalitas & Regulasi</a></li>
+              <li><a href="keanggotaan">Keanggotaan</a></li>
+              <li><a href="kontak">Kontak</a></li>
             </ul>
           </div>
 
           <div class="col-lg-2 col-6 footer-links">
             <h4>Layanan Kami</h4>
             <ul>
-              <li><a href="services.html">Pendampingan Hukum & Legalitas</a></li>
-              <li><a href="services.html">Fasilitas pembiayaan</a></li>
-              <li><a href="services.html">Penguatan Kelembagaan</a></li>
-              <li><a href="services.html">Pengembangan Ekosistem</a></li>
-              <li><a href="services.html">Advokasi Kebijakan</a></li>
+              <li><a href="layanan">Pendampingan Hukum & Legalitas</a></li>
+              <li><a href="layanan">Fasilitas pembiayaan</a></li>
+              <li><a href="layanan">Penguatan Kelembagaan</a></li>
+              <li><a href="layanan">Pengembangan Ekosistem</a></li>
+              <li><a href="layanan">Advokasi Kebijakan</a></li>
             </ul>
           </div>
 
@@ -235,7 +235,7 @@
     <div class="container copyright text-center">
       <p>© <span>Copyright 2026 ❤︎</span> <strong class="px-1 sitename">IKTN</strong> <span>All Rights Reserved</span></p>
       <div class="credits">
-        Designed by <a href="/IKTN-Project/backend/public_html/admin/login.php">Arif Chan</a>
+        Designed by <a rel="login" href="/IKTN-Project/backend/public_html/admin/login.php">Arif Chan</a>
       </div>
     </div>
 
