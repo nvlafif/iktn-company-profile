@@ -1,16 +1,16 @@
+Options -Indexes
 RewriteEngine On
-# Jika file dengan ekstensi .html ada, arahkan ke file tersebut
-RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^([^/.]+)$ $1.html [L]
 
-# Jika folder ada, arahkan ke folder
+# Block direct access to backend folder
+RewriteRule ^backend(/.*)?$ - [F,L]
+
+# API → backend PHP
+RewriteRule ^api/(.*)$ backend/public_html/$1.php [L]
+
+# Jangan sentuh file asli
+RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^(.+?)/?$ $1/ [L]
+RewriteRule ^ - [L]
 
-# Jika file dengan ekstensi .php ada, arahkan ke file tersebut
-RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^([^/.]+)$ $1.php [L]
-
-# Blokir akses langsung ke file .html
-RewriteCond %{THE_REQUEST} \s/[^\s]+\.html [NC]
-RewriteRule ^([^/]+)\.html$ /$1 [R=301,L]
+# Semua halaman → index.html (SPA routing)
+RewriteRule ^ index.html [L]

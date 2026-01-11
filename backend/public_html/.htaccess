@@ -1,8 +1,0 @@
-# Basic security: disable directory listing
-Options -Indexes
-
-# Hilangkan .php di URL
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.php [L]
